@@ -7,10 +7,13 @@ import pandas as pd
 # Connect to the database
 conn = sqlite3.connect('data.sqlite')
 
-
 # STEP 2
 # Replace None with your code
-df_first_five = None
+df_first_five = pd.read_sql("""
+        SELECT * FROM employees
+        ORDER BY employeeNumber ASC
+    """
+    , conn)
 
 # STEP 3
 # Replace None with your code
