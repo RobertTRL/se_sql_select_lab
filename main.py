@@ -34,10 +34,14 @@ df_alias = pd.read_sql("""
 # STEP 5
 # Replace None with your code
 df_executive = pd.read_sql("""
+    SELECT
+        employeeNumber,
+        jobTitle,                       
     CASE
         WHEN jobTitle IN ('President', 'VP Sales', 'VP Marketing') THEN 'Executive'
         ELSE 'Not Executive'
     END AS role
+    FROM employees
     """
     , conn)
 
@@ -45,7 +49,7 @@ df_executive = pd.read_sql("""
 # Replace None with your code
 df_name_length = pd.read_sql("""
         SELECT LENGTH(lastName) as name_length
-        FROM emloyees
+        FROM employees
     """
     , conn)
 
@@ -69,10 +73,10 @@ sum_total_price = pd.read_sql("""
 # Replace None with your code
 df_day_month_year = pd.read_sql("""
     SELECT
-    orderDate,
-    DAY(orderDate)   AS day,
-    MONTH(orderDate) AS month,
-    YEAR(orderDate)  AS year
+        orderDate,
+        strftime('%d', orderDate) AS day,
+        strftime('%m', orderDate) AS month,
+        strftime('%Y', orderDate) AS year
     FROM orders
     """
     , conn)
