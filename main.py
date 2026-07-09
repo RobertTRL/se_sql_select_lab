@@ -25,7 +25,11 @@ df_five_reverse = pd.read_sql("""
 
 # STEP 4
 # Replace None with your code
-df_alias = None
+df_alias = pd.read_sql("""
+        SELECT employeeNumber as ID, lastName, firstName, extension, email, officeCode, reportsTo, jobTitle FROM employees
+        ORDER BY ID DESC
+    """
+    , conn)
 
 # STEP 5
 # Replace None with your code
