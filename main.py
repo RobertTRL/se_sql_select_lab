@@ -62,12 +62,8 @@ df_short_title = pd.read_sql("""
 
 # STEP 8
 # Replace None with your code
-sum_total_price = pd.read_sql("""
-    SELECT SUM(priceEach * quantityOrdered)
-    FROM orderDetails
-""", conn).values.flatten()
-
-print(sum_total_price)
+subtotal = pd.read_sql_query('''SELECT ROUND(priceEach * quantityOrdered, 0) AS total_price FROM orderDetails''', conn)['total_price'].sum()
+sum_total_price = pd.Series([subtotal])
 
 # STEP 9
 # Replace None with your code
