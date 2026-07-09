@@ -10,18 +10,17 @@ conn = sqlite3.connect('data.sqlite')
 # STEP 2
 # Replace None with your code
 df_first_five = pd.read_sql("""
-        SELECT * FROM employees
-        ORDER BY employeeNumber ASC
-    """
-    , conn)
+    SELECT employeeNumber, lastName
+    FROM employees
+    ORDER BY employeeNumber ASC
+""", conn)
 
 # STEP 3
-# Replace None with your code
 df_five_reverse = pd.read_sql("""
-        SELECT * FROM employees
-        ORDER BY employeeNumber DESC
-    """
-    , conn)
+    SELECT lastName, employeeNumber
+    FROM employees
+    ORDER BY employeeNumber DESC
+""", conn)
 
 # STEP 4
 # Replace None with your code
@@ -64,10 +63,11 @@ df_short_title = pd.read_sql("""
 # STEP 8
 # Replace None with your code
 sum_total_price = pd.read_sql("""
-        SELECT SUM(priceEach) 
-        FROM orderDetails
-    """
-    , conn)
+    SELECT SUM(priceEach * quantityOrdered)
+    FROM orderDetails
+""", conn).values.flatten()
+
+print(sum_total_price)
 
 # STEP 9
 # Replace None with your code
