@@ -59,7 +59,11 @@ df_short_title = pd.read_sql("""
 
 # STEP 8
 # Replace None with your code
-sum_total_price = None
+sum_total_price = pd.read_sql("""
+        SELECT SUM(priceEach) 
+        FROM orderDetails
+    """
+    , conn)
 
 # STEP 9
 # Replace None with your code
