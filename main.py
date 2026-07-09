@@ -67,4 +67,12 @@ sum_total_price = pd.read_sql("""
 
 # STEP 9
 # Replace None with your code
-df_day_month_year = None
+df_day_month_year = pd.read_sql("""
+    SELECT
+    orderDate,
+    DAY(orderDate)   AS day,
+    MONTH(orderDate) AS month,
+    YEAR(orderDate)  AS year
+    FROM orders
+    """
+    , conn)
